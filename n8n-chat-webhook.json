@@ -1,0 +1,56 @@
+{
+  "name": "Chat Webhook Echo",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hello! Send me a message.",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "ae8da44f-3a4a-46a7-9ff6-3af1bbd00bb0",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        260,
+        300
+      ],
+      "webhookId": "ae8da44f-3a4a-46a7-9ff6-3af1bbd00bb0"
+    },
+    {
+      "parameters": {
+        "jsCode": "const message = $json.chatInput ?? '';\nreturn [{ json: { output: `You said: ${message}` } }];"
+      },
+      "id": "b6b34a08-7e8b-4d43-9ef3-2f7d8b83b3c1",
+      "name": "Echo response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Echo response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "c0e0e6f1-6d34-4f23-89a6-6e40d40dca47",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
